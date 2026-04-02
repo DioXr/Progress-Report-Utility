@@ -1,0 +1,177 @@
+﻿@model EdtechUtility.Models.ViewModels.ProgressReportViewModel
+
+@{
+    ViewData["Title"] = "Detailed Performance Analysis";
+}
+
+<style>
+    @@media print {
+        /* Hide navbar, footer, and the export button */
+        header, footer, nav, .navbar, .no-print { display: none !important; }
+        
+        /* Remove browser margins to hide URL and Date */
+        @@page { margin: 0.5cm; size: A4 portrait; }
+        
+        /* Force background colors and borders to print accurately */
+        * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        
+        /* Prevent cards from breaking across multiple pages */
+        .card { page-break-inside: avoid; border: 1px solid #dee2e6 !important; box-shadow: none !important; }
+        
+        /* Force bootstrap columns to stay horizontal on print */
+        .col-print-6 { width: 50% !important; float: left !important; }
+        .col-print-3 { width: 25% !important; float: left !important; }
+        .row { display: flex !important; flex-wrap: wrap !important; }
+    }
+</style>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-end mb-4 no-print">
+        <div>
+            <h2 class="text-primary fw-bold mb-0"><i class="fa-solid fa-file-contract me-2"></i> Performance Dossier</h2>
+            <p class="text-muted mb-0">Confidential Progress Report</p>
+        </div>
+        <button class="btn btn-primary no-print" onclick="window.print()">
+            <i class="fa-solid fa-print me-2"></i> Print Official Report
+        </button>
+    </div>
+
+    <div class="card border-2 border-primary mb-4">
+        <div class="card-body d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <div class="bg-primary text-white rounded d-flex justify-content-center align-items-center me-4 shadow-sm" style="width: 80px; height: 80px; font-size: 32px; font-weight: bold;">
+                    @Model.Student.FullName.Substring(0, 1)
+                </div>
+                <div>
+                    <h3 class="mb-1 fw-bold text-dark text-uppercase">@Model.Student.FullName</h3>
+                    <p class="mb-0 fw-bold text-muted">ID: @Model.Student.EnrollmentNo | @Model.Student.GradeLevel</p>
+                </div>
+            </div>
+            <div class="text-end border-start ps-4">
+                <p class="mb-1 text-muted text-uppercase" style="font-size: 12px; font-weight: bold;">Academic Term</p>
+                <h6 class="fw-bold mb-3">@Model.Student.AcademicTerm</h6>
+                <p class="mb-0 text-muted text-uppercase" style="font-size: 12px; font-weight: bold;">Faculty Advisor</p>
+                <h6 class="fw-bold mb-0">@Model.Student.FacultyAdvisor</h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6 col-print-6 pe-md-2">
+            <div class="card h-100 bg-light border-0 shadow-sm">
+                <div class="card-header bg-secondary text-white fw-bold"><i class="fa-solid fa-users me-2"></i>Class Cohort Metrics</div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                        <span class="text-muted">Total Cohort Size</span>
+                        <span class="fw-bold">@Model.ClassMetrics.TotalStudents Students</span>
+                    </div>
+                    <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                        <span class="text-muted">Class Average GPA</span>
+                        <span class="fw-bold">@Model.ClassMetrics.ClassAverageGpa%</span>
+                    </div>
+                    <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                        <span class="text-muted">Highest Class GPA</span>
+                        <span class="fw-bold text-success">@Model.ClassMetrics.HighestGpaInClass%</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Standard Deviation</span>
+                        <span class="fw-bold">@Model.ClassMetrics.ClassStandardDeviation (σ)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-print-6 ps-md-2 mt-4 mt-md-0">
+            <div class="card h-100 bg-light border-0 shadow-sm">
+                <div class="card-header bg-primary text-white fw-bold"><i class="fa-solid fa-user-graduate me-2"></i>Individual Performance</div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                        <span class="text-muted">Weighted GPA</span>
+                        <span class="fw-bold text-primary fs-5">@Model.StudentMetrics.StudentGpa%</span>
+                    </div>
+                    <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                        <span class="text-muted">Class Rank</span>
+                        <span class="fw-bold">#@Model.StudentMetrics.ClassRank</span>
+                    </div>
+                    <div class="d-flex justify-content-between border-bottom pb-2 mb-2">
+                        <span class="text-muted">Percentile</span>
+                        <span class="fw-bold">@Model.StudentMetrics.Percentile</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Overall Attendance</span>
+                        <span class="fw-bold text-success">@Model.StudentMetrics.AttendancePercentage%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-dark text-white fw-bold pt-3 pb-3">
+            <i class="fa-solid fa-table-list me-2"></i> Detailed Subject Breakdown
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead class="table-light text-muted" style="font-size: 14px;">
+                    <tr>
+                        <th class="ps-4">Code</th>
+                        <th>Subject Name</th>
+                        <th class="text-center">Internal<br />(20)</th>
+                        <th class="text-center">Theory<br />(60)</th>
+                        <th class="text-center">Practical<br />(20)</th>
+                        <th class="text-center text-primary">Total<br />(100)</th>
+                        <th class="text-center">Class Avg</th>
+                        <th class="text-center">Trend</th>
+                        <th class="text-center pe-4">Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var subject in Model.Subjects)
+                    {
+                        <tr>
+                            <td class="text-muted ps-4" style="font-size: 12px; font-weight: bold;">@subject.SubjectCode</td>
+                            <td class="fw-bold text-dark">@subject.SubjectName</td>
+                            <td class="text-center">@subject.InternalMarks</td>
+                            <td class="text-center">@subject.TheoryMarks</td>
+                            <td class="text-center">@subject.PracticalMarks</td>
+                            <td class="text-center fw-bold text-primary fs-5">@subject.TotalMarks</td>
+                            <td class="text-center text-muted">@subject.ClassAverageForSubject</td>
+                            <td class="text-center"><span class="text-secondary" style="font-size: 12px; font-weight: bold;">@subject.PerformanceTrend</span></td>
+                            <td class="text-center pe-4">
+                                <span class="badge @(subject.TotalMarks >= 90 ? "bg-success" : (subject.TotalMarks >= 75 ? "bg-primary" : "bg-warning text-dark")) border w-100 py-2">
+                                    @subject.Grade
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card border-info mb-4" style="border-width: 2px;">
+        <div class="card-header bg-info bg-opacity-10 text-dark fw-bold border-bottom border-info pt-3 pb-3">
+            <i class="fa-solid fa-robot me-2 text-info"></i> Automated AI Prescriptive Strategy
+        </div>
+        <div class="card-body">
+            <p class="mb-0 text-dark lh-lg" style="font-size: 15px;">
+                @Model.AiStrategicIntervention
+            </p>
+        </div>
+    </div>
+
+    <div class="row mt-5 pt-5 d-none d-print-flex">
+        <div class="col-4 text-center">
+            <hr class="border-dark w-75 mx-auto" />
+            <p class="fw-bold mt-2">Faculty Advisor</p>
+        </div>
+        <div class="col-4 text-center">
+            <hr class="border-dark w-75 mx-auto" />
+            <p class="fw-bold mt-2">Parent / Guardian</p>
+        </div>
+        <div class="col-4 text-center">
+            <hr class="border-dark w-75 mx-auto" />
+            <p class="fw-bold mt-2">Principal</p>
+        </div>
+    </div>
+</div>
